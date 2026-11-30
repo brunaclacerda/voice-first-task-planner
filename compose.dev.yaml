@@ -1,0 +1,14 @@
+services:
+  api:
+    extends:
+      file: compose.yaml
+      service: api
+    build:
+      target: development
+    volumes:
+      - ./src:/app/src
+
+  db:
+    extends:
+      file: compose.yaml
+      service: db

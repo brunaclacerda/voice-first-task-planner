@@ -1,0 +1,14 @@
+.git
+.venv
+postgres_data
+.env
+.env.*
+__pycache__
+.pytest_cache
+.ruff_cache
+.mypy_cache
+*.pyc
+*.pyo
+build
+dist
+*.egg-info
