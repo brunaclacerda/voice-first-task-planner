@@ -1,5 +1,6 @@
 from functools import lru_cache
 from typing import Literal
+from uuid import UUID
 
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
@@ -12,6 +13,9 @@ class Settings(BaseSettings):
     app_name: str = "Voice First Task Planner"
     environment: str = "development"
     debug: bool = False
+    api_base_url: str = "http://localhost:8000"
+    mock_user_id: UUID = UUID("00000000-0000-0000-0000-000000000001")
+    mock_user_name: str = "Development User"
 
     # database
     database_url: str = ""

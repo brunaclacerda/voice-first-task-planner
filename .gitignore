@@ -11,3 +11,6 @@ wheels/
 
 # ENV file
 .env
+
+# data
+postgres_data/*

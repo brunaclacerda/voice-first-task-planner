@@ -5,6 +5,7 @@ from fastapi import FastAPI
 from psycopg.errors import CannotConnectNow
 from sqlalchemy.exc import InterfaceError, OperationalError
 
+from ..users.auth import ensure_mock_user, validate_mock_auth_environment
 from .database import asyncio_engine, init_db
 from .logging import setup_logger
 
@@ -41,8 +42,11 @@ async def lifespan(_app: FastAPI):
     try:
         logger.info("Initializing Application Startup")
 
+        validate_mock_auth_environment()
+
         # Initialize database tables, waiting for a database that is still booting
         await init_db_with_retry()
+        await ensure_mock_user()
 
         logger.info("Successfully Completed Application Startup")
         yield
